@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-paper: #f7f5f0;
+  --bg-stone: #efece4;
+  --bg-plate: #fdfcf9;
+  --ink-primary: #181815;
+  --ink-secondary: #626058;
+  --ink-muted: #8c897e;
+  --border-hairline: rgba(24, 24, 21, 0.12);
+  --border-strong: rgba(24, 24, 21, 0.24);
+  --accent-fresh: #1e4d3b;
+  --accent-fresh-soft: rgba(30, 77, 59, 0.08);
+  --accent-rotten: #b8432e;
+  --accent-rotten-soft: rgba(184, 67, 46, 0.08);
+  --accent-ochre: #b57a1a;
+  --accent-ochre-soft: rgba(181, 122, 26, 0.1);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--accent-fresh);
+    color: #fdfcf9;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-paper);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(24, 24, 21, 0.18);
+    border-radius: 999px;
+    border: 2px solid var(--bg-paper);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(24, 24, 21, 0.32);
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.025em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ease-editorial {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes paper-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(24, 24, 21, 0.04) 25%,
+    rgba(24, 24, 21, 0.09) 50%,
+    rgba(24, 24, 21, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: paper-shimmer 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes fade-up-subtle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: fade-up-subtle 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
