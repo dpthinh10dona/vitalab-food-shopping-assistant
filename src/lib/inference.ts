@@ -1,4 +1,4 @@
-import * as ort from 'onnxruntime-web';
+import * as ort from 'onnxruntime-web/wasm';
 import type { FruitClass } from './fruitMeta';
 import type { ClassProbability, ClassificationResult } from './types';
 

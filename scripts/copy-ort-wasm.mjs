@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,13 +12,16 @@ if (!existsSync(ortDistDir)) {
   process.exit(1);
 }
 
+rmSync(targetDir, { recursive: true, force: true });
 mkdirSync(targetDir, { recursive: true });
 
-const files = readdirSync(ortDistDir).filter(
-  (name) => name.startsWith('ort-wasm') && (name.endsWith('.wasm') || name.endsWith('.mjs'))
-);
+// The app uses only the WASM execution provider, so it needs this pair only.
+const files = ['ort-wasm-simd-threaded.mjs', 'ort-wasm-simd-threaded.wasm'];
 
 for (const file of files) {
+  if (!existsSync(join(ortDistDir, file))) {
+    throw new Error(`Missing ONNX Runtime asset: ${file}`);
+  }
   cpSync(join(ortDistDir, file), join(targetDir, file));
 }
 
